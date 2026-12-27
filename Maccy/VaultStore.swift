@@ -12,7 +12,7 @@ final class VaultStore {
 
   static let shared = VaultStore(
     url: VaultFile.defaultURL,
-    trustedKeyURL: URL.applicationSupportDirectory.appending(path: "Sorap/vault-public-key"),
+    trustedKeyURL: URL.applicationSupportDirectory.appending(path: "Sorap/\(VaultFile.folderName).publickey"),
     createVault: VaultFile.create
   )
 
