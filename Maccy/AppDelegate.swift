@@ -128,6 +128,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     ) {
       ContentView()
     }
+
+    #if DEBUG
+    if Self.isTesting || History.isRunningUnitTests { return }
+    #endif
+    // Created here and not with the Settings window, or people who never open it hear of no update.
+    _ = SoftwareUpdater.shared
   }
 
   /// Returns true once no other instance with this bundle identifier is running,
@@ -204,6 +210,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     ensureMigration(key: "2026-09-15-remove-unpersistable-contents") {
       _ = try? Storage.shared.removeUnpersistableContents()
+    }
+
+    ensureMigration(key: "2026-12-27-ask-about-automatic-updates") {
+      // Opening Settings used to store "off" without asking. Forget it, so that Sparkle asks once.
+      let key = "SUEnableAutomaticChecks"
+      if UserDefaults.standard.object(forKey: key) as? Bool == false {
+        UserDefaults.standard.removeObject(forKey: key)
+      }
     }
 
     // The following defaults are not used in Maccy 2.x

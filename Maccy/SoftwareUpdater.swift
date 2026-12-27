@@ -2,8 +2,14 @@ import Sparkle
 
 @Observable
 class SoftwareUpdater {
+  /// Checks for updates on its own from the moment it is created.
+  static let shared = SoftwareUpdater()
+
   var automaticallyChecksForUpdates = false {
     didSet {
+      // Writing back a value that was only read would store "off" as the user's choice,
+      // and Sparkle would never ask whether to check automatically.
+      guard updater.automaticallyChecksForUpdates != automaticallyChecksForUpdates else { return }
       updater.automaticallyChecksForUpdates = automaticallyChecksForUpdates
     }
   }
@@ -17,7 +23,7 @@ class SoftwareUpdater {
     userDriverDelegate: nil
   )
 
-  init() {
+  private init() {
     updater = updaterController.updater
     automaticallyChecksForUpdatesObservation = updater.observe(
       \.automaticallyChecksForUpdates,

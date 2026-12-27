@@ -20,7 +20,7 @@ struct GeneralSettingsPane: View {
   @State private var pasteModifier = HistoryItemAction.paste.modifierFlags.description
   @State private var pasteWithoutFormatting = HistoryItemAction.pasteWithoutFormatting.modifierFlags.description
 
-  @State private var updater = SoftwareUpdater()
+  @State private var updater = SoftwareUpdater.shared
 
   // Changing the language only takes effect after a relaunch, so remember what is in effect now.
   @State private var activeLanguage = AppLanguage.current()
