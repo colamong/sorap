@@ -79,6 +79,30 @@ Terminal·iTerm2·Ghostty·Warp·kitty·Alacritty·WezTerm·Hyper가 앞에 있�
 
 </details>
 
+### 토큰 보관함
+
+토큰처럼 보이는 글자를 복사하면 Sorap이 기록에 남기지 않고 보관함에 넣을지 묻습니다. 보관함의 값은 암호화하고, 꺼낼 때마다 Touch ID나 Mac 암호를 받습니다.
+
+Claude Code 같은 LLM에는 토큰의 이름만 알려 주세요. `sorap run`이 승인 창을 띄우고, 승인하면 값을 명령에 직접 넘깁니다.
+
+```sh
+sorap list
+sorap run --stdin maven-password -- gh secret set MAVEN_PASSWORD --repo github.com/you/app
+```
+
+<details>
+<summary>막는 것과 못 막는 것</summary>
+
+- 값을 출력하는 명령은 없습니다. 실행한 명령이 값을 그대로 출력하면 `[sorap:이름]`으로 가립니다.
+- **승인한 명령은 값을 읽을 수 있습니다.** 값을 변형해 출력하거나 다른 곳으로 보내는 것은 막지 못합니다. 승인 창의 명령을 읽고 실행하세요.
+- 이 Mac에만 저장하고 백업은 없습니다. 다시 받을 수 없는 비밀번호는 다른 곳에도 두세요.
+- 이름과 메모는 암호화하지 않습니다.
+- 기록에 이미 있는 토큰은 우클릭 → `보관함으로 이동…`으로 옮깁니다. 오래 남아 있던 토큰은 새로 발급받는 편이 안전합니다.
+- `sorap` 명령은 `Sorap.app/Contents/Helpers/sorap`에 있습니다.
+- **설정 → 일반 → 보관함**에서 묻지 않게 할 수 있습니다.
+
+</details>
+
 ## 스크린샷
 
 <p align="center">
@@ -137,7 +161,7 @@ Homebrew를 권장합니다. Sorap은 Apple 공증을 받지 않은 앱인데, H
 ## 언어와 데이터
 
 - **언어** — 한국어, English, 日本語, 简体中文, 繁體中文, Español. Mac 언어와 따로 설정에서 고를 수 있습니다.
-- **데이터** — 모든 내용은 이 Mac의 `~/Library/Containers/io.github.colamong.sorap`에만 저장됩니다.
+- **데이터** — 모든 내용은 이 Mac의 `~/Library/Containers/io.github.colamong.sorap`에만 저장됩니다. 토큰 보관함만 `~/Library/Application Support/Sorap Vault`에 따로 둡니다.
 
 ## 후원
 
@@ -193,6 +217,14 @@ A QR code wins over the text around it, and with several links you pick one. "Do
 | Images into terminals | Pick an image while a terminal is in front to paste the path of a temporary PNG |
 | Save images | From the context menu, or drag a grid tile to Finder |
 
+**Keep tokens in a vault.** When you copy something that looks like a token, Sorap keeps it out of History and offers to save it encrypted. Give an LLM such as Claude Code only the token's name: `sorap run` shows the exact command, asks for Touch ID or your Mac password, and hands the value to that command.
+
+```sh
+sorap run --stdin maven-password -- gh secret set MAVEN_PASSWORD --repo github.com/you/app
+```
+
+No command prints a value, and a value printed as is by the command you run is replaced with `[sorap:name]`. An approved command can still read the token and send it elsewhere, so read the approval window. The vault lives only on this Mac, in `~/Library/Application Support/Sorap Vault`, with no backup; names and notes are not encrypted. The command is inside the app at `Contents/Helpers/sorap`.
+
 ### Shortcuts
 
 | Key | Action |
@@ -223,7 +255,7 @@ Homebrew is recommended: Sorap is not notarized, and the cask clears the downloa
 
 ### Languages and data
 
-Korean, English, Japanese, Simplified Chinese, Traditional Chinese and Spanish, selectable in Settings. Everything stays on your Mac in `~/Library/Containers/io.github.colamong.sorap`.
+Korean, English, Japanese, Simplified Chinese, Traditional Chinese and Spanish, selectable in Settings. Everything stays on your Mac in `~/Library/Containers/io.github.colamong.sorap`, except the token vault.
 
 ### Sponsor
 
