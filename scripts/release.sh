@@ -106,10 +106,15 @@ echo "==> Final signer: Authority=${FINAL_AUTH:-<none>}"
 
 # Sorap holds the Accessibility permission, so other programs must not be able to run code inside it.
 # Output goes to variables first: with pipefail, grep -q closing the pipe early can fail codesign.
-ENTITLEMENTS="$(codesign -d --entitlements - --xml "$APP" 2>/dev/null)"
-SIGNATURE="$(codesign -dv "$APP" 2>&1)"
-[[ "$ENTITLEMENTS" != *get-task-allow* ]] || die "the app allows debuggers to attach (get-task-allow); refusing to release"
-[[ "$SIGNATURE" =~ flags=0x[0-9a-f]+\([a-z,-]*runtime ]] || die "the app is not signed with the hardened runtime; refusing to release"
+# The same goes for the sorap command, which holds opened tokens for a moment.
+for code in "$APP" "$APP/Contents/Helpers/sorap"; do
+  [ -e "$code" ] || die "$code is missing from the build"
+  ENTITLEMENTS="$(codesign -d --entitlements - --xml "$code" 2>/dev/null)"
+  SIGNATURE="$(codesign -dv "$code" 2>&1)"
+  [[ "$ENTITLEMENTS" != *get-task-allow* ]] || die "$code allows debuggers to attach (get-task-allow); refusing to release"
+  [[ "$SIGNATURE" =~ flags=0x[0-9a-f]+\([a-z,-]*runtime ]] || die "$code is not signed with the hardened runtime; refusing to release"
+  [ "$(authority "$code")" = "$IDENTITY" ] || die "$code is not signed with '$IDENTITY'; refusing to release"
+done
 
 # --- 4. Zip -----------------------------------------------------------------
 

@@ -190,6 +190,24 @@
 		F18F166970893C503065D056 /* View+ButtonAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB2945CD7912BE7C7D330C27 /* View+ButtonAction.swift */; };
 		FFFC00000000000000000001 /* String+UnsafeForTitleLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFC00000000000000000002 /* String+UnsafeForTitleLayout.swift */; };
 		FFFC00000000000000000003 /* UnsafeForTitleLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFC00000000000000000004 /* UnsafeForTitleLayoutTests.swift */; };
+		5EC2E7C10000000000000002 /* VaultFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000001 /* VaultFile.swift */; };
+		5EC2E7C10000000000000003 /* VaultFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000001 /* VaultFile.swift */; };
+		5EC2E7C10000000000000005 /* ApprovalPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000004 /* ApprovalPanel.swift */; };
+		5EC2E7C10000000000000007 /* Arguments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000006 /* Arguments.swift */; };
+		5EC2E7C10000000000000008 /* Arguments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000006 /* Arguments.swift */; };
+		5EC2E7C1000000000000000A /* ChildEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000009 /* ChildEnvironment.swift */; };
+		5EC2E7C1000000000000000B /* ChildEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000009 /* ChildEnvironment.swift */; };
+		5EC2E7C1000000000000000D /* Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C1000000000000000C /* Display.swift */; };
+		5EC2E7C1000000000000000E /* Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C1000000000000000C /* Display.swift */; };
+		5EC2E7C10000000000000010 /* ProcessChain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C1000000000000000F /* ProcessChain.swift */; };
+		5EC2E7C10000000000000012 /* Redactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000011 /* Redactor.swift */; };
+		5EC2E7C10000000000000013 /* Redactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000011 /* Redactor.swift */; };
+		5EC2E7C10000000000000015 /* Runner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000014 /* Runner.swift */; };
+		5EC2E7C10000000000000016 /* Runner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000014 /* Runner.swift */; };
+		5EC2E7C10000000000000018 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000017 /* main.swift */; };
+		5EC2E7C1000000000000001A /* CommandLineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000019 /* CommandLineTests.swift */; };
+		5EC2E7C1000000000000001C /* VaultFileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C1000000000000001B /* VaultFileTests.swift */; };
+		5EC2E7C10000000000000020 /* sorap in Embed Command */ = {isa = PBXBuildFile; fileRef = 5EC2E7C1000000000000001F /* sorap */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -207,6 +225,13 @@
 			remoteGlobalIDString = DAEE38421E3DBEB100DD2966;
 			remoteInfo = Maccy;
 		};
+		5EC2E7C10000000000000024 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DAEE383B1E3DBEB100DD2966 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5EC2E7C10000000000000021;
+			remoteInfo = "sorap-cli";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -218,6 +243,17 @@
 			files = (
 			);
 			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5EC2E7C10000000000000023 /* Embed Command */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				5EC2E7C10000000000000020 /* sorap in Embed Command */,
+			);
+			name = "Embed Command";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -444,6 +480,18 @@
 		EB2945CD7912BE7C7D330C27 /* View+ButtonAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ButtonAction.swift"; sourceTree = "<group>"; };
 		FFFC00000000000000000002 /* String+UnsafeForTitleLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+UnsafeForTitleLayout.swift"; sourceTree = "<group>"; };
 		FFFC00000000000000000004 /* UnsafeForTitleLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsafeForTitleLayoutTests.swift; sourceTree = "<group>"; };
+		5EC2E7C10000000000000001 /* VaultFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VaultFile.swift; path = Vault/VaultFile.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C10000000000000004 /* ApprovalPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApprovalPanel.swift; path = CLI/ApprovalPanel.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C10000000000000006 /* Arguments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Arguments.swift; path = CLI/Arguments.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C10000000000000009 /* ChildEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChildEnvironment.swift; path = CLI/ChildEnvironment.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C1000000000000000C /* Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Display.swift; path = CLI/Display.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C1000000000000000F /* ProcessChain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProcessChain.swift; path = CLI/ProcessChain.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C10000000000000011 /* Redactor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Redactor.swift; path = CLI/Redactor.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C10000000000000014 /* Runner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Runner.swift; path = CLI/Runner.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C10000000000000017 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = main.swift; path = CLI/main.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C10000000000000019 /* CommandLineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommandLineTests.swift; path = MaccyTests/CommandLineTests.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C1000000000000001B /* VaultFileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VaultFileTests.swift; path = MaccyTests/VaultFileTests.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C1000000000000001F /* sorap */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = sorap; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -627,6 +675,8 @@
 		DA360DB11E3DF137005C6F6B /* MaccyTests */ = {
 			isa = PBXGroup;
 			children = (
+				5EC2E7C10000000000000019 /* CommandLineTests.swift */,
+				5EC2E7C1000000000000001B /* VaultFileTests.swift */,
 				DA48AE852A5F0077006D4894 /* Fixtures */,
 				DA3CE7FF1E44A62500B3AA98 /* ClipboardTests.swift */,
 				CA110ED10000000000000002 /* CollectionSurroundingTests.swift */,
@@ -696,6 +746,8 @@
 			isa = PBXGroup;
 			children = (
 				DAEE38451E3DBEB100DD2966 /* Maccy */,
+				5EC2E7C1000000000000001E /* CLI */,
+				5EC2E7C1000000000000001D /* Vault */,
 				DA360DB11E3DF137005C6F6B /* MaccyTests */,
 				DA0EE7B7204657830025FC60 /* MaccyUITests */,
 				DACCD5822C93605C00BAD74C /* Maccy.xctestplan */,
@@ -723,6 +775,7 @@
 			isa = PBXGroup;
 			children = (
 				DAEE38431E3DBEB100DD2966 /* Sorap.app */,
+				5EC2E7C1000000000000001F /* sorap */,
 				DA360DB01E3DF137005C6F6B /* MaccyTests.xctest */,
 				DA0EE7B6204657830025FC60 /* MaccyUITests.xctest */,
 			);
@@ -780,6 +833,29 @@
 			path = Maccy;
 			sourceTree = "<group>";
 		};
+		5EC2E7C1000000000000001D /* Vault */ = {
+			isa = PBXGroup;
+			children = (
+				5EC2E7C10000000000000001 /* VaultFile.swift */,
+			);
+			name = Vault;
+			sourceTree = "<group>";
+		};
+		5EC2E7C1000000000000001E /* CLI */ = {
+			isa = PBXGroup;
+			children = (
+				5EC2E7C10000000000000004 /* ApprovalPanel.swift */,
+				5EC2E7C10000000000000006 /* Arguments.swift */,
+				5EC2E7C10000000000000009 /* ChildEnvironment.swift */,
+				5EC2E7C1000000000000000C /* Display.swift */,
+				5EC2E7C1000000000000000F /* ProcessChain.swift */,
+				5EC2E7C10000000000000011 /* Redactor.swift */,
+				5EC2E7C10000000000000014 /* Runner.swift */,
+				5EC2E7C10000000000000017 /* main.swift */,
+			);
+			name = CLI;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -827,10 +903,12 @@
 				DAEE38401E3DBEB100DD2966 /* Frameworks */,
 				DAEE38411E3DBEB100DD2966 /* Resources */,
 				DAAAAB942C7664A2004FBC3C /* Embed Frameworks */,
+				5EC2E7C10000000000000023 /* Embed Command */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5EC2E7C10000000000000025 /* PBXTargetDependency */,
 			);
 			name = Maccy;
 			packageProductDependencies = (
@@ -847,6 +925,21 @@
 			productName = Maccy;
 			productReference = DAEE38431E3DBEB100DD2966 /* Sorap.app */;
 			productType = "com.apple.product-type.application";
+		};
+		5EC2E7C10000000000000021 /* sorap-cli */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5EC2E7C10000000000000026 /* Build configuration list for PBXNativeTarget "sorap-cli" */;
+			buildPhases = (
+				5EC2E7C10000000000000022 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "sorap-cli";
+			productName = sorap;
+			productReference = 5EC2E7C1000000000000001F /* sorap */;
+			productType = "com.apple.product-type.tool";
 		};
 /* End PBXNativeTarget section */
 
@@ -908,6 +1001,7 @@
 			projectRoot = "";
 			targets = (
 				DAEE38421E3DBEB100DD2966 /* Maccy */,
+				5EC2E7C10000000000000021 /* sorap-cli */,
 				DA360DAF1E3DF137005C6F6B /* MaccyTests */,
 				DA0EE7B5204657830025FC60 /* MaccyUITests */,
 			);
@@ -969,6 +1063,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5EC2E7C1000000000000001C /* VaultFileTests.swift in Sources */,
+				5EC2E7C1000000000000001A /* CommandLineTests.swift in Sources */,
+				5EC2E7C10000000000000016 /* Runner.swift in Sources */,
+				5EC2E7C10000000000000013 /* Redactor.swift in Sources */,
+				5EC2E7C1000000000000000E /* Display.swift in Sources */,
+				5EC2E7C1000000000000000B /* ChildEnvironment.swift in Sources */,
+				5EC2E7C10000000000000008 /* Arguments.swift in Sources */,
 				DAFE2DE9268A9B1B00990986 /* HistoryItemTests.swift in Sources */,
 				DA3CE8001E44A62500B3AA98 /* ClipboardTests.swift in Sources */,
 				DA1EDE432045B35300479723 /* HistoryDecoratorTests.swift in Sources */,
@@ -998,6 +1099,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5EC2E7C10000000000000002 /* VaultFile.swift in Sources */,
 				DA19691C2C3F3EAC00258481 /* Collection+Surrounding.swift in Sources */,
 				DA1969142C3F11D600258481 /* PreviewItemView.swift in Sources */,
 				A9E31C79AD944C78BE9DF2F5 /* LargeTextView.swift in Sources */,
@@ -1133,6 +1235,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5EC2E7C10000000000000022 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5EC2E7C10000000000000003 /* VaultFile.swift in Sources */,
+				5EC2E7C10000000000000005 /* ApprovalPanel.swift in Sources */,
+				5EC2E7C10000000000000007 /* Arguments.swift in Sources */,
+				5EC2E7C1000000000000000A /* ChildEnvironment.swift in Sources */,
+				5EC2E7C1000000000000000D /* Display.swift in Sources */,
+				5EC2E7C10000000000000010 /* ProcessChain.swift in Sources */,
+				5EC2E7C10000000000000012 /* Redactor.swift in Sources */,
+				5EC2E7C10000000000000015 /* Runner.swift in Sources */,
+				5EC2E7C10000000000000018 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1145,6 +1263,11 @@
 			isa = PBXTargetDependency;
 			target = DAEE38421E3DBEB100DD2966 /* Maccy */;
 			targetProxy = DA360DB51E3DF137005C6F6B /* PBXContainerItemProxy */;
+		};
+		5EC2E7C10000000000000025 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5EC2E7C10000000000000021 /* sorap-cli */;
+			targetProxy = 5EC2E7C10000000000000024 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1561,6 +1684,40 @@
 			};
 			name = Release;
 		};
+		5EC2E7C10000000000000027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = MN3X4648SC;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.colamong.sorap.cli;
+				PRODUCT_MODULE_NAME = SorapCLI;
+				PRODUCT_NAME = sorap;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5EC2E7C10000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = MN3X4648SC;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.colamong.sorap.cli;
+				PRODUCT_MODULE_NAME = SorapCLI;
+				PRODUCT_NAME = sorap;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1596,6 +1753,15 @@
 			buildConfigurations = (
 				DAEE38511E3DBEB100DD2966 /* Debug */,
 				DAEE38521E3DBEB100DD2966 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5EC2E7C10000000000000026 /* Build configuration list for PBXNativeTarget "sorap-cli" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5EC2E7C10000000000000027 /* Debug */,
+				5EC2E7C10000000000000028 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
