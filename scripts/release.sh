@@ -59,6 +59,7 @@ xcodebuild -project Maccy.xcodeproj -scheme Maccy -configuration Release \
   MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
   CODE_SIGN_IDENTITY="$IDENTITY" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
   ENABLE_HARDENED_RUNTIME=YES CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+  ENABLE_CODE_COVERAGE=NO CLANG_COVERAGE_MAPPING=NO \
   clean build
 
 [ -d "$APP" ] || die "build finished but $APP was not produced"
@@ -114,6 +115,13 @@ for code in "$APP" "$APP/Contents/Helpers/sorap"; do
   [[ "$ENTITLEMENTS" != *get-task-allow* ]] || die "$code allows debuggers to attach (get-task-allow); refusing to release"
   [[ "$SIGNATURE" =~ flags=0x[0-9a-f]+\([a-z,-]*runtime ]] || die "$code is not signed with the hardened runtime; refusing to release"
   [ "$(authority "$code")" = "$IDENTITY" ] || die "$code is not signed with '$IDENTITY'; refusing to release"
+done
+
+# The scheme measures test coverage, and a binary built that way writes default.profraw into the
+# folder it runs in: for the sorap command, the user's own project.
+for binary in "$APP/Contents/MacOS/Sorap" "$APP/Contents/Helpers/sorap"; do
+  LOAD_COMMANDS="$(otool -l "$binary")"
+  [[ "$LOAD_COMMANDS" != *__llvm_prf* ]] || die "$binary was built to measure test coverage; refusing to release"
 done
 
 # --- 4. Zip -----------------------------------------------------------------
