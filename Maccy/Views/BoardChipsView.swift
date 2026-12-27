@@ -49,6 +49,14 @@ struct BoardChipsView: View {
           }
         }
 
+        chip(
+          title: String(localized: "vault.title", table: "Sorap"),
+          symbol: "key",
+          selected: appState.history.scope == .vault
+        ) {
+          appState.history.scope = .vault
+        }
+
         Button {
           appState.requestBoardEditor(.create)
         } label: {

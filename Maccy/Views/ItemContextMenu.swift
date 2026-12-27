@@ -23,6 +23,11 @@ struct ItemContextMenu: ViewModifier {
           .disabled(item.item.board == board)
         }
       }
+      if item.item.text?.isEmpty == false {
+        Button(String(localized: "vault.move", table: "Sorap")) {
+          SecretPrompt.move(item)
+        }
+      }
       if let paths = item.item.filePathsText {
         Button(String(localized: "item.copyPath", table: "Sorap")) {
           Clipboard.shared.copyInMaccy(paths)

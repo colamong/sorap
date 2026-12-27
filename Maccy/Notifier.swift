@@ -12,6 +12,11 @@ class Notifier {
     }
   }
 
+  /// Banners quote the copied text, so they can outlive the history item they came from.
+  static func removeDelivered() {
+    center.removeAllDeliveredNotifications()
+  }
+
   static func notify(body: String?, sound: NSSound?) {
     guard let body else { return }
 

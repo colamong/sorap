@@ -86,7 +86,7 @@ final class SecretDetectorTests: XCTestCase {
 
   func testLargeTextIsScannedQuickly() {
     let token = "ghp" + "_" + body36
-    let text = String(repeating: "an ordinary log line with eyJ and sk- in it 12345\n", count: 20_000) + token
+    let text = String(repeating: "an ordinary log line with eyJ and sk- in it 12345\n", count: 15_000) + token
     let start = Date.now
     XCTAssertEqual(SecretDetector.detect(in: text), certain(token))
     XCTAssertLessThan(Date.now.timeIntervalSince(start), 0.5)

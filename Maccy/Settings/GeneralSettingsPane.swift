@@ -170,6 +170,16 @@ struct GeneralSettingsPane: View {
         .disabled(captureSkipPrompt.isEmpty)
       }
 
+      Settings.Section(
+        bottomDivider: true,
+        label: { Text("settings.vault", tableName: "Sorap") }
+      ) {
+        Defaults.Toggle(key: .secretPrompt) {
+          Text("settings.vault.prompt", tableName: "Sorap")
+        }
+        .fixedSize()
+      }
+
       Settings.Section(title: "") {
         if let notificationsURL = notificationsURL {
           Link(destination: notificationsURL, label: {

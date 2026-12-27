@@ -14,6 +14,7 @@ class Clipboard {
   private let pasteboard = NSPasteboard.general
 
   private var timer: Timer?
+  private var copiedSecretChangeCount: Int?
 
   private let dynamicTypePrefix = "dyn."
   private let microsoftSourcePrefix = "com.microsoft.ole.source."
@@ -222,6 +223,37 @@ class Clipboard {
     keyVUp?.post(tap: .cgSessionEventTap)
   }
 
+  /// How long a token copied from the vault stays on the pasteboard.
+  static let secretLifetime: Duration = .seconds(30)
+
+  /// Copies a token with the mark that tells clipboard managers, Sorap included, not to keep it.
+  @MainActor
+  func copySecret(_ value: String) {
+    pasteboard.clearContents()
+    pasteboard.setString(value, forType: .string)
+    pasteboard.setString("", forType: .concealed)
+    copiedSecretChangeCount = pasteboard.changeCount
+    Task {
+      try? await Task.sleep(for: Self.secretLifetime)
+      clearCopiedSecret()
+    }
+  }
+
+  /// Leaves the pasteboard alone when something else was copied since.
+  @MainActor
+  func clearCopiedSecret() {
+    guard let copied = copiedSecretChangeCount, copied == pasteboard.changeCount else { return }
+    copiedSecretChangeCount = nil
+    pasteboard.clearContents()
+  }
+
+  /// Empties the pasteboard if it still holds `text`, which now lives in the vault.
+  @MainActor
+  func clear(ifHolding text: String) {
+    guard pasteboard.string(forType: .string) == text else { return }
+    pasteboard.clearContents()
+  }
+
   func clear() {
     guard Defaults[.clearSystemClipboard] else {
       return
@@ -238,6 +270,10 @@ class Clipboard {
     }
 
     changeCount = pasteboard.changeCount
+
+    guard changeCount != copiedSecretChangeCount else {
+      return
+    }
 
     if pasteboard.pasteboardItems?.contains(where: { $0.types.contains(.fromMaccy) }) != true {
       // External copy occurred. Stop the current paste stack.
@@ -269,7 +305,7 @@ class Clipboard {
     // so it's better to merge all data into a single record.
     // - https://github.com/p0deje/Maccy/issues/78
     // - https://github.com/p0deje/Maccy/issues/472
-    var contents = [HistoryItemContent]()
+    var contents = [CopiedContent]()
     pasteboard.pasteboardItems?.forEach({ item in
       var types = Set(item.types)
       if types.contains(.string) && isEmptyString(item) && !richText(item) {
@@ -297,7 +333,7 @@ class Clipboard {
       }
 
       types.forEach { type in
-        contents.append(HistoryItemContent(type: type.rawValue, value: item.data(forType: type)))
+        contents.append(CopiedContent(type: type.rawValue, value: item.data(forType: type)))
       }
     })
 
@@ -305,14 +341,25 @@ class Clipboard {
       return
     }
 
-    let historyItem = HistoryItem(contents: contents)
+    let application = sourceApp?.bundleIdentifier
+    // Has to happen before a HistoryItem exists: on macOS 14 creating one writes it to the disk.
+    if SecretPrompt.intercept(contents, application: application) {
+      return
+    }
+    record(contents, application: application)
+  }
+
+  /// Turns copied data into a history item.
+  @MainActor
+  func record(_ contents: [CopiedContent], application: String?) {
+    let historyItem = HistoryItem(contents: contents.map { HistoryItemContent(type: $0.type, value: $0.value) })
 
     if #unavailable(macOS 15.0) {
       // On macOS 14 the history item needs to be inserted into storage directly after creating it.
       try? History.shared.insertIntoStorage(historyItem)
     }
 
-    historyItem.application = sourceApp?.bundleIdentifier
+    historyItem.application = application
     historyItem.title = historyItem.generateTitle()
 
     onNewCopyHooks.forEach({ $0(historyItem) })

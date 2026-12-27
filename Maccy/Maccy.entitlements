@@ -9,6 +9,12 @@
 	<true/>
 	<key>com.apple.security.files.user-selected.read-write</key>
 	<true/>
+	<!-- The vault lives outside the container so the sorap command can read it. -->
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-write</key>
+	<array>
+		<string>/Library/Application Support/Sorap Vault/</string>
+		<string>/Library/Application Support/Sorap Vault Dev/</string>
+	</array>
 	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
 	<array>
     	<string>$(PRODUCT_BUNDLE_IDENTIFIER)-spks</string>

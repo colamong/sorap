@@ -59,6 +59,8 @@ class History: ItemsContainer { // swiftlint:disable:this type_body_length
     case .board(let board):
       let source = searchQuery.isEmpty ? boardItems : filteredBoardItems
       return applyKindFilter(source.filter { $0.item.board == board })
+    case .vault:
+      return []
     }
   }
   var availablePins: [String] { pinManager.availablePins }
@@ -408,6 +410,20 @@ class History: ItemsContainer { // swiftlint:disable:this type_body_length
     }
   }
 
+  /// Deletes an item whose token was saved in the vault, along with the copies a normal delete leaves behind.
+  @MainActor
+  func deleteAfterMovingToVault(_ item: HistoryItemDecorator) {
+    let text = item.item.text
+    delete(item)
+    if !Storage.scrub(Storage.storeURL) {
+      logger.error("Unable to scrub the history file after moving a token to the vault")
+    }
+    Notifier.removeDelivered()
+    if let text {
+      Clipboard.shared.clear(ifHolding: text)
+    }
+  }
+
   @MainActor
   private func transferContents(from existingItem: HistoryItem, to newItem: HistoryItem) {
     deleteContents(of: newItem)
@@ -628,7 +644,7 @@ class History: ItemsContainer { // swiftlint:disable:this type_body_length
 
   @MainActor
   private func stepScope(by offset: Int) {
-    let scopes: [HistoryScope] = [.history] + BoardStore.shared.boards.map { HistoryScope.board($0) }
+    let scopes: [HistoryScope] = [.history] + BoardStore.shared.boards.map { HistoryScope.board($0) } + [.vault]
     let current = scopes.firstIndex(of: scope) ?? 0
     scope = scopes[(current + offset + scopes.count) % scopes.count]
   }
@@ -663,6 +679,7 @@ class History: ItemsContainer { // swiftlint:disable:this type_body_length
   func clearCurrentScope() {
     switch scope {
     case .history: clear()
+    case .vault: break
     case .board(let board): emptyBoard(board)
     }
   }

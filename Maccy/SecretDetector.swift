@@ -30,13 +30,17 @@ enum SecretDetector {
   ]
   private static let knownShape = try? NSRegularExpression(pattern: knownShapes.joined(separator: "|"))
 
+  /// Copies can be huge; a token sits near the start of anything a person copies on purpose.
+  private static let scannedLength = 1_000_000
+
   private static let likelyLength = 20...200
   private static let likelyMinimumDigits = 2
   /// Random text keeps switching between upper case, lower case and digits; names and paths rarely do.
   private static let likelyMinimumSwitchRatio = 0.3
   private static let separators: Set<Character> = ["-", "_", "+", "/", "="]
 
-  static func detect(in text: String) -> Detection? {
+  static func detect(in copied: String) -> Detection? {
+    let text = copied.shortened(to: scannedLength)
     let known = knownSecrets(in: text)
     if !known.isEmpty {
       return Detection(confidence: .certain, values: known)

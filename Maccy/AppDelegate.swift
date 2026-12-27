@@ -55,6 +55,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     Clipboard.shared.onNewCopy { CapturePrompt.handle($0) }
     Clipboard.shared.onNewCopy { History.shared.add($0) }
     Clipboard.shared.start()
+    VaultStore.shared.load()
 
     Task {
       for await _ in Defaults.updates(.clipboardCheckInterval, initial: false) {
@@ -156,6 +157,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   func applicationWillTerminate(_ notification: Notification) {
+    HeldSecrets.shared.releaseAll()
+    Clipboard.shared.clearCopiedSecret()
     if Defaults[.clearOnQuit] {
       AppState.shared.history.clear()
     }

@@ -51,6 +51,8 @@
 		38784715A674F81774A30FC6 /* ItemKindTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64474BF8897C64FE52B1CF63 /* ItemKindTests.swift */; };
 		C0A7E001000000000000000C /* MarkdownConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E001000000000000000B /* MarkdownConverterTests.swift */; };
 		5EC2E7000000000000000005 /* SecretDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7000000000000000004 /* SecretDetectorTests.swift */; };
+		5EC2E7000000000000000007 /* VaultStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7000000000000000006 /* VaultStoreTests.swift */; };
+		5EC2E7000000000000000009 /* HeldSecretsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7000000000000000008 /* HeldSecretsTests.swift */; };
 		C0A7E001000000000000000A /* CapturePromptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E0010000000000000009 /* CapturePromptTests.swift */; };
 		C0A7E0010000000000000008 /* ImageGridNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E0010000000000000007 /* ImageGridNavigationTests.swift */; };
 		C0A7E0010000000000000006 /* CaptureTargetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E0010000000000000005 /* CaptureTargetTests.swift */; };
@@ -208,6 +210,12 @@
 		5EC2E7C1000000000000001A /* CommandLineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C10000000000000019 /* CommandLineTests.swift */; };
 		5EC2E7C1000000000000001C /* VaultFileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C1000000000000001B /* VaultFileTests.swift */; };
 		5EC2E7C10000000000000020 /* sorap in Embed Command */ = {isa = PBXBuildFile; fileRef = 5EC2E7C1000000000000001F /* sorap */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		5EC2E7C100000000000003EA /* HeldSecrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C100000000000003E9 /* HeldSecrets.swift */; };
+		5EC2E7C100000000000003EC /* SecretPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C100000000000003EB /* SecretPrompt.swift */; };
+		5EC2E7C100000000000003EE /* VaultPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C100000000000003ED /* VaultPanel.swift */; };
+		5EC2E7C100000000000003F0 /* VaultStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C100000000000003EF /* VaultStore.swift */; };
+		5EC2E7C100000000000003F2 /* SecretSaveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C100000000000003F1 /* SecretSaveView.swift */; };
+		5EC2E7C100000000000003F4 /* VaultListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7C100000000000003F3 /* VaultListView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -306,6 +314,8 @@
 		64474BF8897C64FE52B1CF63 /* ItemKindTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ItemKindTests.swift; path = MaccyTests/ItemKindTests.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E001000000000000000B /* MarkdownConverterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MarkdownConverterTests.swift; path = MaccyTests/MarkdownConverterTests.swift; sourceTree = SOURCE_ROOT; };
 		5EC2E7000000000000000004 /* SecretDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SecretDetectorTests.swift; path = MaccyTests/SecretDetectorTests.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7000000000000000006 /* VaultStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VaultStoreTests.swift; path = MaccyTests/VaultStoreTests.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7000000000000000008 /* HeldSecretsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HeldSecretsTests.swift; path = MaccyTests/HeldSecretsTests.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E0010000000000000009 /* CapturePromptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CapturePromptTests.swift; path = MaccyTests/CapturePromptTests.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E0010000000000000007 /* ImageGridNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ImageGridNavigationTests.swift; path = MaccyTests/ImageGridNavigationTests.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E0010000000000000005 /* CaptureTargetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CaptureTargetTests.swift; path = MaccyTests/CaptureTargetTests.swift; sourceTree = SOURCE_ROOT; };
@@ -492,6 +502,12 @@
 		5EC2E7C10000000000000019 /* CommandLineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommandLineTests.swift; path = MaccyTests/CommandLineTests.swift; sourceTree = SOURCE_ROOT; };
 		5EC2E7C1000000000000001B /* VaultFileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VaultFileTests.swift; path = MaccyTests/VaultFileTests.swift; sourceTree = SOURCE_ROOT; };
 		5EC2E7C1000000000000001F /* sorap */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = sorap; sourceTree = BUILT_PRODUCTS_DIR; };
+		5EC2E7C100000000000003E9 /* HeldSecrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HeldSecrets.swift; path = Maccy/HeldSecrets.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C100000000000003EB /* SecretPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SecretPrompt.swift; path = Maccy/SecretPrompt.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C100000000000003ED /* VaultPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VaultPanel.swift; path = Maccy/VaultPanel.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C100000000000003EF /* VaultStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VaultStore.swift; path = Maccy/VaultStore.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C100000000000003F1 /* SecretSaveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SecretSaveView.swift; path = Maccy/Views/SecretSaveView.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7C100000000000003F3 /* VaultListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VaultListView.swift; path = Maccy/Views/VaultListView.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -761,6 +777,8 @@
 				64474BF8897C64FE52B1CF63 /* ItemKindTests.swift */,
 				C0A7E001000000000000000B /* MarkdownConverterTests.swift */,
 				5EC2E7000000000000000004 /* SecretDetectorTests.swift */,
+				5EC2E7000000000000000006 /* VaultStoreTests.swift */,
+				5EC2E7000000000000000008 /* HeldSecretsTests.swift */,
 				C0A7E0010000000000000009 /* CapturePromptTests.swift */,
 				C0A7E0010000000000000007 /* ImageGridNavigationTests.swift */,
 				C0A7E0010000000000000005 /* CaptureTargetTests.swift */,
@@ -785,6 +803,12 @@
 		DAEE38451E3DBEB100DD2966 /* Maccy */ = {
 			isa = PBXGroup;
 			children = (
+				5EC2E7C100000000000003E9 /* HeldSecrets.swift */,
+				5EC2E7C100000000000003EB /* SecretPrompt.swift */,
+				5EC2E7C100000000000003ED /* VaultPanel.swift */,
+				5EC2E7C100000000000003EF /* VaultStore.swift */,
+				5EC2E7C100000000000003F1 /* SecretSaveView.swift */,
+				5EC2E7C100000000000003F3 /* VaultListView.swift */,
 				2FBB7A252B5FECBB00C65BBE /* Extensions */,
 				DA68F91F28BD819E007E2F25 /* Intents */,
 				DA05B50F2C234C1C006980FE /* Models */,
@@ -1085,6 +1109,8 @@
 				38784715A674F81774A30FC6 /* ItemKindTests.swift in Sources */,
 				C0A7E001000000000000000C /* MarkdownConverterTests.swift in Sources */,
 				5EC2E7000000000000000005 /* SecretDetectorTests.swift in Sources */,
+				5EC2E7000000000000000007 /* VaultStoreTests.swift in Sources */,
+				5EC2E7000000000000000009 /* HeldSecretsTests.swift in Sources */,
 				C0A7E001000000000000000A /* CapturePromptTests.swift in Sources */,
 				C0A7E0010000000000000008 /* ImageGridNavigationTests.swift in Sources */,
 				C0A7E0010000000000000006 /* CaptureTargetTests.swift in Sources */,
@@ -1099,6 +1125,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5EC2E7C100000000000003F4 /* VaultListView.swift in Sources */,
+				5EC2E7C100000000000003F2 /* SecretSaveView.swift in Sources */,
+				5EC2E7C100000000000003F0 /* VaultStore.swift in Sources */,
+				5EC2E7C100000000000003EE /* VaultPanel.swift in Sources */,
+				5EC2E7C100000000000003EC /* SecretPrompt.swift in Sources */,
+				5EC2E7C100000000000003EA /* HeldSecrets.swift in Sources */,
 				5EC2E7C10000000000000002 /* VaultFile.swift in Sources */,
 				DA19691C2C3F3EAC00258481 /* Collection+Surrounding.swift in Sources */,
 				DA1969142C3F11D600258481 /* PreviewItemView.swift in Sources */,

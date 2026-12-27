@@ -1,5 +1,6 @@
 import AppKit.NSPasteboard
 import Foundation
+import SQLite3
 import SwiftData
 
 @MainActor
@@ -32,6 +33,26 @@ class Storage {
     } catch let error {
       fatalError("Cannot load database: \(error.localizedDescription).")
     }
+  }
+
+  private static let scrubTimeoutMilliseconds: Int32 = 2_000
+
+  /// Deleted text stays readable in the write-ahead log until it is folded into the store, where the
+  /// freed pages are zeroed. Returns false when the store was busy and some of it may remain.
+  static func scrub(_ url: URL) -> Bool {
+    #if DEBUG
+    // Tests keep the shared store in memory, so there may be no file.
+    guard FileManager.default.fileExists(atPath: url.path) else { return true }
+    #endif
+    var database: OpaquePointer?
+    defer { sqlite3_close(database) }
+    guard sqlite3_open_v2(url.path, &database, SQLITE_OPEN_READWRITE, nil) == SQLITE_OK else { return false }
+    sqlite3_busy_timeout(database, scrubTimeoutMilliseconds)
+    // A new connection learns that there is a log only when it first reads; before that, a checkpoint does nothing.
+    guard sqlite3_exec(database, "SELECT 1 FROM sqlite_master", nil, nil, nil) == SQLITE_OK else { return false }
+    var framesLeft: Int32 = -1
+    return sqlite3_wal_checkpoint_v2(database, nil, SQLITE_CHECKPOINT_TRUNCATE, &framesLeft, nil) == SQLITE_OK
+      && framesLeft == 0
   }
 
   func cleanupOrphanedContents() throws -> Int {

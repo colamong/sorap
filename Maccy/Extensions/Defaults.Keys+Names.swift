@@ -26,6 +26,7 @@ nonisolated extension Defaults.Keys {
 
   static let clearOnQuit = Key<Bool>("clearOnQuit", default: false, suite: preferencesSuite)
   static let clearSystemClipboard = Key<Bool>("clearSystemClipboard", default: false, suite: preferencesSuite)
+  static let secretPrompt = Key<Bool>("secretPrompt", default: true, suite: preferencesSuite)
   static let capturePrompt = Key<Bool>("capturePrompt", default: true, suite: preferencesSuite)
   static let captureLinkAction = Key<CaptureAction>("captureLinkAction", default: .open, suite: preferencesSuite)
   static let capturePathAction = Key<CaptureAction>("capturePathAction", default: .open, suite: preferencesSuite)

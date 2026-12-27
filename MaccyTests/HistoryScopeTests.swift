@@ -115,15 +115,20 @@ final class HistoryScopeTests: XCTestCase {
     XCTAssertEqual(history.scope, .board(boards.favorites))
   }
 
-  func testSelectPreviousBoardFromHistoryWrapsToLastBoard() throws {
+  func testSelectPreviousBoardFromHistoryWrapsToVaultThenLastBoard() throws {
     let last = boards.create(name: "Last", symbol: "folder")
+    history.selectPreviousBoard()
+    XCTAssertEqual(history.scope, .vault)
+    XCTAssertTrue(history.items.isEmpty)
     history.selectPreviousBoard()
     XCTAssertEqual(history.scope, .board(last))
   }
 
-  func testSelectNextBoardFromLastBoardWrapsToHistory() throws {
+  func testSelectNextBoardFromLastBoardGoesThroughVaultToHistory() throws {
     let last = boards.create(name: "Last", symbol: "folder")
     history.scope = .board(last)
+    history.selectNextBoard()
+    XCTAssertEqual(history.scope, .vault)
     history.selectNextBoard()
     XCTAssertEqual(history.scope, .history)
   }

@@ -75,6 +75,10 @@ struct HistoryListView: View {
     let scrollBottomPadding = bottomSeparatorVisible ? Popup.verticalSeparatorPadding : bottomPadding
 
     VStack(spacing: 0) {
+      if appState.history.scope == .history {
+        HeldSecretsView()
+      }
+
       // A new snippet is text, so any filter other than All or Text would hide it right away.
       if case .board(let board) = appState.history.scope,
          appState.history.kindFilter == nil || appState.history.kindFilter == .text {
@@ -118,7 +122,9 @@ struct HistoryListView: View {
     ScrollView {
       ScrollViewReader { proxy in
         Group {
-          if appState.history.kindFilter == .image {
+          if appState.history.scope == .vault {
+            VaultListView()
+          } else if appState.history.kindFilter == .image {
             ImageGridView(items: unpinnedItems)
           } else {
             MultipleSelectionListView(items: unpinnedItems) { previous, item, next, index in

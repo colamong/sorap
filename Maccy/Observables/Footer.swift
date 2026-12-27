@@ -80,7 +80,7 @@ class Footer: ItemsContainer {
     }
     clear.isEnabled = {
       let history = AppState.shared.history
-      guard case .board(let board) = history.scope else { return true }
+      guard case .board(let board) = history.scope else { return history.scope != .vault }
       return history.boardItemCount(in: board) > 0
     }
     // A board always asks, with its own count, so the "don't ask again" history toggle does not apply.
