@@ -50,6 +50,7 @@
 		313E07FD5DBFB4572C0A3A48 /* BoardEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 158DFEF169CE09AA2B8F64A1 /* BoardEditorSheet.swift */; };
 		38784715A674F81774A30FC6 /* ItemKindTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64474BF8897C64FE52B1CF63 /* ItemKindTests.swift */; };
 		C0A7E001000000000000000C /* MarkdownConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E001000000000000000B /* MarkdownConverterTests.swift */; };
+		5EC2E7000000000000000005 /* SecretDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7000000000000000004 /* SecretDetectorTests.swift */; };
 		C0A7E001000000000000000A /* CapturePromptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E0010000000000000009 /* CapturePromptTests.swift */; };
 		C0A7E0010000000000000008 /* ImageGridNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E0010000000000000007 /* ImageGridNavigationTests.swift */; };
 		C0A7E0010000000000000006 /* CaptureTargetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E0010000000000000005 /* CaptureTargetTests.swift */; };
@@ -73,6 +74,7 @@
 		D5514262AFFB9CF7164358BD /* ItemKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 704F4548B2F4E0AE0B838ACB /* ItemKind.swift */; };
 		C0A7E001000000000000000E /* MarkdownConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E001000000000000000D /* MarkdownConverter.swift */; };
 		C0A7E0010000000000000002 /* CaptureTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E0010000000000000001 /* CaptureTarget.swift */; };
+		5EC2E7000000000000000003 /* SecretDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2E7000000000000000002 /* SecretDetector.swift */; };
 		C0A7E0010000000000000004 /* CapturePrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7E0010000000000000003 /* CapturePrompt.swift */; };
 		DA009931256411F90030E697 /* appcast.xml in Resources */ = {isa = PBXBuildFile; fileRef = DA00992C256411F90030E697 /* appcast.xml */; };
 		DA009932256411F90030E697 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = DA00992D256411F90030E697 /* README.md */; };
@@ -267,6 +269,7 @@
 		57D74B68BC2726E2C9DDBE76 /* BoardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BoardStore.swift; path = Maccy/Observables/BoardStore.swift; sourceTree = SOURCE_ROOT; };
 		64474BF8897C64FE52B1CF63 /* ItemKindTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ItemKindTests.swift; path = MaccyTests/ItemKindTests.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E001000000000000000B /* MarkdownConverterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MarkdownConverterTests.swift; path = MaccyTests/MarkdownConverterTests.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7000000000000000004 /* SecretDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SecretDetectorTests.swift; path = MaccyTests/SecretDetectorTests.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E0010000000000000009 /* CapturePromptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CapturePromptTests.swift; path = MaccyTests/CapturePromptTests.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E0010000000000000007 /* ImageGridNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ImageGridNavigationTests.swift; path = MaccyTests/ImageGridNavigationTests.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E0010000000000000005 /* CaptureTargetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CaptureTargetTests.swift; path = MaccyTests/CaptureTargetTests.swift; sourceTree = SOURCE_ROOT; };
@@ -275,6 +278,7 @@
 		704F4548B2F4E0AE0B838ACB /* ItemKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ItemKind.swift; path = Maccy/Models/ItemKind.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E001000000000000000D /* MarkdownConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MarkdownConverter.swift; path = Maccy/MarkdownConverter.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E0010000000000000001 /* CaptureTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CaptureTarget.swift; path = Maccy/Models/CaptureTarget.swift; sourceTree = SOURCE_ROOT; };
+		5EC2E7000000000000000002 /* SecretDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SecretDetector.swift; path = Maccy/SecretDetector.swift; sourceTree = SOURCE_ROOT; };
 		C0A7E0010000000000000003 /* CapturePrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CapturePrompt.swift; path = Maccy/CapturePrompt.swift; sourceTree = SOURCE_ROOT; };
 		7CEEFDF124F41F8500ECAD2A /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		914240818C6CC2093679BCEC /* KeyChordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KeyChordTests.swift; path = MaccyTests/KeyChordTests.swift; sourceTree = SOURCE_ROOT; };
@@ -527,6 +531,7 @@
 				704F4548B2F4E0AE0B838ACB /* ItemKind.swift */,
 				C0A7E001000000000000000D /* MarkdownConverter.swift */,
 				C0A7E0010000000000000001 /* CaptureTarget.swift */,
+				5EC2E7000000000000000002 /* SecretDetector.swift */,
 				C0A7E0010000000000000003 /* CapturePrompt.swift */,
 				06814D678F17EEB0BCC081EA /* Board.swift */,
 				AB144266A739E8A7163E539A /* HistoryScope.swift */,
@@ -703,6 +708,7 @@
 				C0DE00000000000000000A03 /* AppLanguageTests.swift */,
 				64474BF8897C64FE52B1CF63 /* ItemKindTests.swift */,
 				C0A7E001000000000000000B /* MarkdownConverterTests.swift */,
+				5EC2E7000000000000000004 /* SecretDetectorTests.swift */,
 				C0A7E0010000000000000009 /* CapturePromptTests.swift */,
 				C0A7E0010000000000000007 /* ImageGridNavigationTests.swift */,
 				C0A7E0010000000000000005 /* CaptureTargetTests.swift */,
@@ -977,6 +983,7 @@
 				C0DE00000000000000000A04 /* AppLanguageTests.swift in Sources */,
 				38784715A674F81774A30FC6 /* ItemKindTests.swift in Sources */,
 				C0A7E001000000000000000C /* MarkdownConverterTests.swift in Sources */,
+				5EC2E7000000000000000005 /* SecretDetectorTests.swift in Sources */,
 				C0A7E001000000000000000A /* CapturePromptTests.swift in Sources */,
 				C0A7E0010000000000000008 /* ImageGridNavigationTests.swift in Sources */,
 				C0A7E0010000000000000006 /* CaptureTargetTests.swift in Sources */,
@@ -1115,6 +1122,7 @@
 				D5514262AFFB9CF7164358BD /* ItemKind.swift in Sources */,
 				C0A7E001000000000000000E /* MarkdownConverter.swift in Sources */,
 				C0A7E0010000000000000002 /* CaptureTarget.swift in Sources */,
+				5EC2E7000000000000000003 /* SecretDetector.swift in Sources */,
 				C0A7E0010000000000000004 /* CapturePrompt.swift in Sources */,
 				2AAC4058862BBD3DEE03206C /* Board.swift in Sources */,
 				A75B4CE29AE414AC637F1C56 /* BoardStore.swift in Sources */,
