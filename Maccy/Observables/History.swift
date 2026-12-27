@@ -410,18 +410,15 @@ class History: ItemsContainer { // swiftlint:disable:this type_body_length
     }
   }
 
-  /// Deletes an item whose token was saved in the vault, along with the copies a normal delete leaves behind.
+  /// Deletes text that was saved in the vault, along with the copies a normal delete leaves behind.
+  /// Matches by text: copying it again while the form was open replaces the item the form came from.
+  /// Returns false when some of it may still be in the history file.
   @MainActor
-  func deleteAfterMovingToVault(_ item: HistoryItemDecorator) {
-    let text = item.item.text
-    delete(item)
-    if !Storage.scrub(Storage.storeURL) {
-      logger.error("Unable to scrub the history file after moving a token to the vault")
-    }
+  func deleteAfterMovingToVault(_ text: String) -> Bool {
+    (historyItems + boardItems).filter { $0.item.text == text }.forEach(delete)
     Notifier.removeDelivered()
-    if let text {
-      Clipboard.shared.clear(ifHolding: text)
-    }
+    Clipboard.shared.clear(ifHolding: text)
+    return Storage.scrub(Storage.storeURL)
   }
 
   @MainActor

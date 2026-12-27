@@ -24,6 +24,8 @@ struct VaultListView: View {
             .fixedSize(horizontal: false, vertical: true)
           if problem == .keyMismatch {
             Button(String(localized: "vault.trust", table: "Sorap")) { attempt(store.trustCurrentKey) }
+          } else if problem == .missing {
+            Button(String(localized: "vault.startOver", table: "Sorap")) { attempt(store.startOver) }
           }
         }
         .font(.system(size: 12))
@@ -172,7 +174,7 @@ struct HeldSecretsView: View {
   var body: some View {
     ForEach(secrets.items) { held in
       Button {
-        VaultPanel.show(SecretSaveView(source: .held(held)), placement: .center, takesKeyboard: true)
+        SecretPrompt.answer(held)
       } label: {
         HStack(spacing: 8) {
           Image(systemName: "key.fill")

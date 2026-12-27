@@ -83,6 +83,19 @@ final class HeldSecretsTests: XCTestCase {
     XCTAssertEqual(recorded, [certain], "an answered token cannot come back")
   }
 
+  func testOpenFormKeepsItsTokenFromExpiring() {
+    _ = intercept(likely)
+    let held = secrets.items[0]
+    secrets.startAnswering(held)
+    secrets.expire(now: .now + HeldSecrets.lifetime)
+    XCTAssertEqual(secrets.items.count, 1)
+    XCTAssertEqual(recorded, [])
+
+    secrets.stopAnswering(held)
+    secrets.expire(now: .now + HeldSecrets.lifetime)
+    XCTAssertEqual(recorded, [likely])
+  }
+
   func testMaskShowsTooLittleToUse() {
     XCTAssertEqual(certain.maskedSecret, "ghp_••••••••••••FAKE")
     XCTAssertEqual("short-secret".maskedSecret, "sh••••••••••••")
@@ -112,13 +125,19 @@ final class HeldSecretsTests: XCTestCase {
   func testMovingToTheVaultDeletesTheHistoryItem() {
     let history = History.shared
     history.clearAll()
-    let item = HistoryItem()
-    Storage.shared.context.insert(item)
-    item.contents = [HistoryItemContent(type: NSPasteboard.PasteboardType.string.rawValue, value: Data("bar".utf8))]
-    item.title = item.generateTitle()
-    let decorator = history.add(item)
-    history.deleteAfterMovingToVault(decorator)
-    XCTAssertFalse(history.unpinnedItems.contains(decorator))
+    func add(_ text: String) -> HistoryItemDecorator {
+      let item = HistoryItem()
+      Storage.shared.context.insert(item)
+      item.contents = [HistoryItemContent(type: NSPasteboard.PasteboardType.string.rawValue, value: Data(text.utf8))]
+      item.title = item.generateTitle()
+      return history.add(item)
+    }
+    let other = add("other")
+    _ = add("bar")
+    // Copied again while the form was open: the first item is gone and a new one holds the text.
+    _ = add("bar")
+    XCTAssertTrue(history.deleteAfterMovingToVault("bar"))
+    XCTAssertEqual(history.unpinnedItems, [other])
   }
 
   func testScrubRemovesDeletedTextFromTheStoreFiles() throws {

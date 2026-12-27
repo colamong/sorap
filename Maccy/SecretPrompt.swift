@@ -5,7 +5,24 @@ import Defaults
 enum SecretPrompt {
   /// Replaced in tests, which must not open windows.
   static var present: (HeldSecret) -> Void = { held in
-    VaultPanel.show(SecretSaveView(source: .held(held)), placement: .topTrailing, takesKeyboard: false)
+    // The new token waits in the list above History while the user finishes the open form.
+    if !VaultPanel.isInUse {
+      answer(held, placement: .topTrailing, takesKeyboard: false)
+    }
+  }
+
+  static func answer(_ held: HeldSecret) {
+    answer(held, placement: .center, takesKeyboard: true)
+  }
+
+  private static func answer(_ held: HeldSecret, placement: VaultPanel.Placement, takesKeyboard: Bool) {
+    // Closing the form that was open can let its token expire, even when it is this one.
+    VaultPanel.close()
+    guard HeldSecrets.shared.items.contains(where: { $0.id == held.id }) else { return }
+    VaultPanel.show(SecretSaveView(source: .held(held)), placement: placement, takesKeyboard: takesKeyboard) {
+      HeldSecrets.shared.stopAnswering(held)
+    }
+    HeldSecrets.shared.startAnswering(held)
   }
 
   /// Returns true when the copy was held back, so the caller must not record it.
@@ -27,7 +44,8 @@ enum SecretPrompt {
 
   /// Saves tokens from an item that is already in History, then removes the item.
   static func move(_ item: HistoryItemDecorator) {
-    VaultPanel.show(SecretSaveView(source: .history(item)), placement: .center, takesKeyboard: true)
+    guard let text = item.item.text else { return }
+    VaultPanel.show(SecretSaveView(source: .history(text)), placement: .center, takesKeyboard: true)
   }
 
   static func createToken() {
@@ -51,7 +69,8 @@ extension String {
 extension VaultError {
   var message: String {
     switch self {
-    case .missing, .notFound: String(localized: "vault.error.notFound", table: "Sorap")
+    case .missing: String(localized: "vault.error.missing", table: "Sorap")
+    case .notFound: String(localized: "vault.error.notFound", table: "Sorap")
     case .damaged: String(localized: "vault.error.damaged", table: "Sorap")
     case .keyUnavailable: String(localized: "vault.error.keyUnavailable", table: "Sorap")
     case .keyMismatch: String(localized: "vault.error.keyMismatch", table: "Sorap")

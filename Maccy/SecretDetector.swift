@@ -15,13 +15,15 @@ enum SecretDetector {
   }
 
   private static let knownShapes = [
+    // Newer installation tokens: ghs_<app id>_<JWT>.
+    #"\bghs_[A-Za-z0-9]+_eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+"#,
     #"\bgh[pousr]_[A-Za-z0-9]{30,}"#,
     #"\bgithub_pat_[A-Za-z0-9_]{30,}"#,
     // The digit keeps hyphenated names such as "sk-learn-…" out.
     #"\bsk-(?=[A-Za-z_-]*[0-9])[A-Za-z0-9_-]{20,}"#,
     #"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"#,
-    #"\bxox[abeoprs]-[A-Za-z0-9-]{10,}"#,
-    #"\bglpat-[A-Za-z0-9_-]{20,}"#,
+    #"\b(?:xoxe\.)?xox[abeoprs]-[A-Za-z0-9-]{10,}"#,
+    #"\bglpat-[A-Za-z0-9_-]{20,}(?:\.[A-Za-z0-9_-]+)*"#,
     #"\bnpm_[A-Za-z0-9]{36,}"#,
     #"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"#,
     #"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]+?-----END [A-Z ]*PRIVATE KEY-----"#,
@@ -41,12 +43,14 @@ enum SecretDetector {
 
   static func detect(in copied: String) -> Detection? {
     let text = copied.shortened(to: scannedLength)
+    let word = text.trimmingCharacters(in: .whitespacesAndNewlines)
     let known = knownSecrets(in: text)
     if !known.isEmpty {
-      return Detection(confidence: .certain, values: known)
+      // Token formats grow new parts. A copy that is nothing but the token is kept whole, so none is cut off.
+      let isWholeCopy = known.count == 1 && word.wholeMatch(of: /[A-Za-z0-9._~+-]+=*/) != nil
+      return Detection(confidence: .certain, values: isWholeCopy ? [word] : known)
     }
 
-    let word = text.trimmingCharacters(in: .whitespacesAndNewlines)
     return looksRandom(word) ? Detection(confidence: .likely, values: [word]) : nil
   }
 

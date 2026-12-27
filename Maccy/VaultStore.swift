@@ -39,7 +39,8 @@ final class VaultStore {
       problem = isTrusted(file) ? nil : .keyMismatch
     } catch {
       entries = []
-      problem = error as? VaultError == .missing ? nil : error as? VaultError ?? .damaged
+      let error = error as? VaultError ?? .damaged
+      problem = error == .missing && !hasTrustedKey ? nil : error
     }
   }
 
@@ -89,12 +90,23 @@ final class VaultStore {
     try trust(VaultFile.load(from: url))
   }
 
+  /// After the vault file disappeared: the next token starts a new one.
+  func startOver() throws {
+    defer { load() }
+    guard !FileManager.default.fileExists(atPath: url.path) else { return }
+    try FileManager.default.removeItem(at: trustedKeyURL)
+  }
+
+  private var hasTrustedKey: Bool {
+    FileManager.default.fileExists(atPath: trustedKeyURL.path)
+  }
+
   private func fileForWriting() throws -> VaultFile {
     do {
       let file = try VaultFile.load(from: url)
       guard isTrusted(file) else { throw VaultError.keyMismatch }
       return file
-    } catch VaultError.missing {
+    } catch VaultError.missing where !hasTrustedKey {
       let file = try createVault()
       try trust(file)
       return file

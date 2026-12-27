@@ -27,6 +27,9 @@ final class HeldSecrets {
 
   private(set) var items: [HeldSecret] = []
 
+  /// The token whose form is on the screen. It does not expire under the user's hands.
+  private var beingAnswered: HeldSecret.ID?
+
   private let record: (HeldSecret) -> Void
 
   init(record: @escaping (HeldSecret) -> Void) {
@@ -53,6 +56,16 @@ final class HeldSecrets {
     return held
   }
 
+  func startAnswering(_ held: HeldSecret) {
+    beingAnswered = held.id
+  }
+
+  func stopAnswering(_ held: HeldSecret) {
+    guard beingAnswered == held.id else { return }
+    beingAnswered = nil
+    expire()
+  }
+
   /// Dropped without a trace: saved to the vault, or thrown away.
   func forget(_ held: HeldSecret) {
     items.removeAll { $0.id == held.id }
@@ -66,7 +79,7 @@ final class HeldSecrets {
 
   /// Unanswered: a known kind of token is dropped, a mere guess goes to History as if nothing happened.
   func expire(now: Date = .now) {
-    release(items.filter { now.timeIntervalSince($0.heldAt) >= Self.lifetime })
+    release(items.filter { $0.id != beingAnswered && now.timeIntervalSince($0.heldAt) >= Self.lifetime })
   }
 
   func releaseAll() {

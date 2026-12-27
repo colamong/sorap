@@ -11,9 +11,23 @@ enum VaultPanel {
   }
 
   private final class Panel: NSPanel {
+    var onClose: () -> Void = {}
+    /// Set once the user clicked into it. From then on it neither hides nor gives way to another prompt.
+    private(set) var wasUsed = false
+
     override var canBecomeKey: Bool { true }
 
+    override func becomeKey() {
+      super.becomeKey()
+      wasUsed = true
+    }
+
     override func cancelOperation(_ sender: Any?) {
+      VaultPanel.close()
+    }
+
+    /// The close button.
+    override func close() {
       VaultPanel.close()
     }
   }
@@ -24,12 +38,14 @@ enum VaultPanel {
 
   /// A panel that opens by itself must not take the keyboard: a paste meant for the app in front would land
   /// in the name field. It takes it once clicked, and hides when ignored.
-  static func show(_ view: some View, placement: Placement, takesKeyboard: Bool) {
+  static func show(
+    _ view: some View, placement: Placement, takesKeyboard: Bool, onClose: @escaping () -> Void = {}
+  ) {
     close()
     let hosting = NSHostingView(rootView: view)
     let newPanel = Panel(
       contentRect: NSRect(origin: .zero, size: hosting.fittingSize),
-      styleMask: [.titled, .nonactivatingPanel],
+      styleMask: [.titled, .closable, .nonactivatingPanel],
       backing: .buffered,
       defer: false
     )
@@ -39,6 +55,7 @@ enum VaultPanel {
     newPanel.isReleasedWhenClosed = false
     newPanel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
     newPanel.contentView = hosting
+    newPanel.onClose = onClose
     position(newPanel, placement)
     panel = newPanel
 
@@ -48,7 +65,7 @@ enum VaultPanel {
       newPanel.orderFrontRegardless()
       Task { [weak newPanel] in
         try? await Task.sleep(for: unansweredLifetime)
-        if let newPanel, newPanel === panel, !newPanel.isKeyWindow {
+        if let newPanel, newPanel === panel, !newPanel.wasUsed {
           close()
         }
       }
@@ -56,9 +73,14 @@ enum VaultPanel {
   }
 
   static func close() {
-    panel?.orderOut(nil)
+    guard let closing = panel else { return }
     panel = nil
+    closing.orderOut(nil)
+    closing.onClose()
   }
+
+  /// True while the user is filling in a form.
+  static var isInUse: Bool { panel?.wasUsed == true }
 
   private static func position(_ panel: NSPanel, _ placement: Placement) {
     let pointer = NSEvent.mouseLocation

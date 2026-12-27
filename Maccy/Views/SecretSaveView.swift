@@ -4,7 +4,8 @@ import SwiftUI
 struct SecretSaveView: View {
   enum Source {
     case held(HeldSecret)
-    case history(HistoryItemDecorator)
+    /// The whole text of the item, as it was when the form opened.
+    case history(String)
     case new
   }
 
@@ -23,8 +24,7 @@ struct SecretSaveView: View {
     switch source {
     case .held(let held):
       values = held.detection.values
-    case .history(let item):
-      let text = item.item.text ?? ""
+    case .history(let text):
       values = SecretDetector.detect(in: text)?.values ?? [text.trimmingCharacters(in: .whitespacesAndNewlines)]
     case .new:
       values = [""]
@@ -114,8 +114,15 @@ struct SecretSaveView: View {
     case .held(let held):
       HeldSecrets.shared.forget(held)
       Clipboard.shared.clear(ifHolding: held.text)
-    case .history(let item):
-      AppState.shared.history.deleteAfterMovingToVault(item)
+    case .history(let text):
+      if !AppState.shared.history.deleteAfterMovingToVault(text) {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = String(localized: "vault.move.incomplete", table: "Sorap")
+        VaultPanel.close()
+        NSApp.activate(ignoringOtherApps: true)
+        alert.runModal()
+      }
     case .new:
       break
     }

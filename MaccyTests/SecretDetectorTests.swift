@@ -18,7 +18,12 @@ final class SecretDetectorTests: XCTestCase {
       "AKIA" + "IOSFODNN7EXAMPLE",
       "xoxb" + "-123456789012-" + body36,
       "glpat" + "-" + body36,
-      "npm" + "_" + body36
+      "npm" + "_" + body36,
+      "glpat" + "-" + body36 + ".01.0a1b2c3d4",
+      "xoxe" + ".xoxp-1-" + body36,
+      "ghs" + "_1234567_eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiIxIn0.c2ln_LWZha2U",
+      // A part this version does not know yet must not be cut off.
+      "ghp" + "_" + body36 + "~v9.new"
     ]
     for token in tokens {
       XCTAssertEqual(SecretDetector.detect(in: token), certain(token), token)
@@ -27,6 +32,9 @@ final class SecretDetectorTests: XCTestCase {
 
   func testTokenInsideLongerTextIsExtracted() {
     let token = "ghp" + "_" + body36
+    XCTAssertEqual(SecretDetector.detect(in: "GITHUB_TOKEN=\(token)"), certain(token))
+    let long = "glpat" + "-" + body36 + ".01.0a1b2c3d4"
+    XCTAssertEqual(SecretDetector.detect(in: "The token is \(long)."), certain(long))
     XCTAssertEqual(SecretDetector.detect(in: "export GITHUB_TOKEN=\"\(token)\"\n# done"), certain(token))
   }
 

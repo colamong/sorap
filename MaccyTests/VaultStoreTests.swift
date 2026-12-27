@@ -87,6 +87,20 @@ final class VaultStoreTests: XCTestCase {
     XCTAssertEqual(store.entries.map(\.name), ["a", "b"])
   }
 
+  func testVanishedVaultIsReportedBeforeANewOneStarts() throws {
+    let store = makeStore()
+    try store.save([token("a")])
+    try FileManager.default.removeItem(at: url)
+
+    store.load()
+    XCTAssertEqual(store.problem, .missing)
+    XCTAssertThrowsError(try store.save([token("b")]))
+    try store.startOver()
+    XCTAssertNil(store.problem)
+    try store.save([token("b")])
+    XCTAssertEqual(store.entries.map(\.name), ["b"])
+  }
+
   func testDamagedFileIsNotOverwritten() throws {
     let store = makeStore()
     try store.save([token("a")])
