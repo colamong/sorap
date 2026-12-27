@@ -44,6 +44,8 @@ nonisolated struct VaultEntry: Codable, Identifiable, Equatable, Sendable {
     guard !name.isEmpty else { throw VaultError.emptyName }
     guard !value.isEmpty else { throw VaultError.emptyValue }
     guard !name.contains(value), !note.contains(value) else { throw VaultError.nameRevealsValue }
+    // OpenSSH rejects a key file without its last line break.
+    let stored = value.hasPrefix("-----BEGIN ") ? value + "\n" : value
 
     self.id = id
     self.name = name
@@ -58,7 +60,7 @@ nonisolated struct VaultEntry: Codable, Identifiable, Equatable, Sendable {
     )
     encapsulatedKey = sender.encapsulatedKey
     ciphertext = try sender.seal(
-      Data(value.utf8),
+      Data(stored.utf8),
       authenticating: Self.details(id: self.id, name: self.name, note: self.note, createdAt: self.createdAt)
     )
   }

@@ -10,15 +10,29 @@ enum Display {
     "curl", "wget", "nc", "ncat", "socat", "ssh", "openssl"
   ]
 
-  static func revealsValues(_ executable: String) -> Bool {
-    let name = URL(filePath: executable).lastPathComponent.lowercased()
-    return revealing.contains(name) || name.wholeMatch(of: /(python|perl|ruby|php|node)[0-9.]+/) != nil
+  /// Looks past symbolic links and at every argument, so `nice sh -c …` is marked as well.
+  static func revealsValues(_ command: [String]) -> Bool {
+    let targets = command.prefix(1).map { URL(filePath: $0).resolvingSymlinksInPath().path }
+    return (command + targets).contains { word in
+      let name = URL(filePath: word).lastPathComponent.lowercased()
+      return revealing.contains(name) || name.wholeMatch(of: /(python|perl|ruby|php|node)[0-9.]+/) != nil
+    }
   }
 
   /// Quotes one argument the way a shell would and spells out characters that would not be visible.
   static func quote(_ argument: String) -> String {
-    let visible = argument.unicodeScalars.map { scalar -> String in
-      switch scalar.properties.generalCategory {
+    let visible = spellOut(argument)
+    guard argument.wholeMatch(of: /[A-Za-z0-9_@%+=:,.\/-]+/) == nil else { return visible }
+    return "'" + visible.replacing("'", with: "'\\''") + "'"
+  }
+
+  /// Token names come from a file that other programs can write, so they get the same treatment.
+  static func spellOut(_ text: String) -> String {
+    text.unicodeScalars.map { scalar -> String in
+      if scalar.properties.isDefaultIgnorableCodePoint {
+        return "\\u{\(String(scalar.value, radix: 16))}"
+      }
+      return switch scalar.properties.generalCategory {
       case .control, .format, .lineSeparator, .paragraphSeparator, .surrogate, .privateUse, .unassigned:
         "\\u{\(String(scalar.value, radix: 16))}"
       case .spaceSeparator where scalar != " ":
@@ -27,7 +41,5 @@ enum Display {
         String(scalar)
       }
     }.joined()
-    guard argument.wholeMatch(of: /[A-Za-z0-9_@%+=:,.\/-]+/) == nil else { return visible }
-    return "'" + visible.replacing("'", with: "'\\''") + "'"
   }
 }

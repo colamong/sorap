@@ -20,9 +20,10 @@ struct Redactor {
     var patterns: [Pattern] = []
     for secret in secrets {
       let replacement = Array("[sorap:\(secret.name)]".utf8)
-      let lines = secret.value.split(whereSeparator: \.isNewline).map(String.init)
-        .filter { $0.utf8.count >= Self.minimumLineLength }
-      for text in [secret.value] + (lines.count > 1 ? lines : []) {
+      let value = secret.value.trimmingCharacters(in: .newlines)
+      let lines = value.split(whereSeparator: \.isNewline).map(String.init)
+      let hidden = lines.count > 1 ? lines.filter { $0.utf8.count >= Self.minimumLineLength } : []
+      for text in [value] + hidden where !text.isEmpty {
         patterns.append(Pattern(bytes: Array(text.utf8), replacement: replacement))
       }
     }

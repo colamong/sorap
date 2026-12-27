@@ -29,8 +29,10 @@ enum ApprovalPanel {
       panel = nil
       decision(context)
     }
+    let details = ApprovalDetails(request: request).frame(width: ApprovalView.detailsWidth)
     let view = ApprovalView(
       request: request,
+      detailsHeight: NSHostingView(rootView: details).fittingSize.height,
       cancel: { finish(nil) },
       approve: {
         let context = LAContext()
@@ -63,41 +65,37 @@ enum ApprovalPanel {
   }
 }
 
-private struct ApprovalView: View {
+struct ApprovalView: View {
   let request: ApprovalRequest
+  /// Everything the caller chose scrolls inside a limited height, so it cannot push the warning or the
+  /// buttons off the screen.
+  let detailsHeight: CGFloat
   let cancel: () -> Void
   let approve: () -> Void
 
   @State private var asked = false
 
   private static let width: CGFloat = 480
-  private static let maximumCommandHeight: CGFloat = 160
+  private static let padding: CGFloat = 20
+  private static let maximumDetailsHeight: CGFloat = 320
+  static let detailsWidth = width - padding * 2
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       Label(L("Give a token to this command?", "토큰을 이 명령에 넘길까요?"), systemImage: "key.fill")
         .font(.headline)
 
-      Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 8) {
-        row(L("Token", "토큰"), request.names.joined(separator: ", "))
-        row(L("Method", "방법"), request.method)
-        GridRow {
-          title(L("Command", "명령"))
-          ScrollView {
-            Text(request.command)
-              .font(.system(.body, design: .monospaced))
-              .frame(maxWidth: .infinity, alignment: .leading)
-              .textSelection(.enabled)
-          }
-          .frame(maxHeight: Self.maximumCommandHeight)
-          .fixedSize(horizontal: false, vertical: true)
-        }
-        row(L("Folder", "폴더"), request.directory)
-        row(
-          L("Variables", "변수"),
-          request.variables.isEmpty ? L("defaults only", "기본값만") : request.variables.joined(separator: "\n")
+      ScrollView {
+        ApprovalDetails(request: request).frame(width: Self.detailsWidth)
+      }
+      .frame(height: min(detailsHeight, Self.maximumDetailsHeight))
+
+      if detailsHeight > Self.maximumDetailsHeight {
+        Label(
+          L("This is not all of it. Scroll to read the rest.", "내용이 더 있습니다. 스크롤해서 끝까지 읽으세요."),
+          systemImage: "arrow.down.circle.fill"
         )
-        row(L("Asked by", "요청"), request.callers.joined(separator: " → "))
+        .foregroundStyle(.orange)
       }
 
       if request.warnsAboutCommand {
@@ -127,18 +125,38 @@ private struct ApprovalView: View {
       }
       .disabled(asked)
     }
-    .padding(20)
+    .padding(Self.padding)
     .frame(width: Self.width)
   }
+}
 
-  private func title(_ text: String) -> some View {
-    Text(text).foregroundStyle(.secondary).gridColumnAlignment(.trailing)
+private struct ApprovalDetails: View {
+  let request: ApprovalRequest
+
+  var body: some View {
+    Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 8) {
+      row(L("Token", "토큰"), request.names.joined(separator: ", "))
+      row(L("Method", "방법"), request.method)
+      row(L("Command", "명령"), request.command, design: .monospaced)
+      row(L("Folder", "폴더"), request.directory)
+      row(
+        L("Variables", "변수"),
+        request.variables.isEmpty ? L("defaults only", "기본값만") : request.variables.joined(separator: "\n")
+      )
+      row(L("Asked by", "요청"), request.callers.joined(separator: " → "))
+    }
   }
 
-  private func row(_ name: String, _ value: String) -> some View {
+  private func row(_ name: String, _ value: String, design: Font.Design = .default) -> some View {
     GridRow {
-      title(name)
-      Text(value).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
+      Text(name)
+        .foregroundStyle(.secondary)
+        .gridColumnAlignment(.trailing)
+      Text(value)
+        .font(.system(.body, design: design))
+        .textSelection(.enabled)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
   }
 }

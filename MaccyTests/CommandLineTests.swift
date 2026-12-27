@@ -73,9 +73,22 @@ final class CommandLineTests: XCTestCase {
 
   func testProgramsThatRevealValuesAreMarked() {
     for path in ["/bin/sh", "/usr/bin/base64", "/opt/homebrew/bin/python3.14", "/usr/bin/env"] {
-      XCTAssertTrue(Display.revealsValues(path), path)
+      XCTAssertTrue(Display.revealsValues([path]), path)
     }
-    XCTAssertFalse(Display.revealsValues("/opt/homebrew/bin/gh"))
+    XCTAssertTrue(Display.revealsValues(["/usr/bin/nice", "sh", "-c", "x"]))
+    XCTAssertFalse(Display.revealsValues(["/opt/homebrew/bin/gh", "secret", "set", "X", "--env", "prod"]))
+  }
+
+  func testProgramBehindALinkIsMarked() throws {
+    let link = FileManager.default.temporaryDirectory.appending(path: "tool-\(UUID().uuidString)")
+    try FileManager.default.createSymbolicLink(at: link, withDestinationURL: URL(filePath: "/bin/bash"))
+    defer { try? FileManager.default.removeItem(at: link) }
+    XCTAssertTrue(Display.revealsValues([link.path]))
+  }
+
+  func testNamesCannotHideAnything() {
+    XCTAssertEqual(Display.spellOut("naite 업로드"), "naite 업로드")
+    XCTAssertEqual(Display.spellOut("a\n\u{202E}b\u{FE0F}\u{3164}"), "a\\u{a}\\u{202e}b\\u{fe0f}\\u{3164}")
   }
 
   // MARK: Redactor
@@ -110,6 +123,11 @@ final class CommandLineTests: XCTestCase {
     XCTAssertEqual(redact(["> QUJDREVGR0g <"], key), "> [sorap:t] <")
     XCTAssertEqual(redact(["ab"], key), "ab")
     XCTAssertEqual(redact([key], key), "[sorap:t]")
+    XCTAssertEqual(redact([key], key + "\n"), "[sorap:t]")
+  }
+
+  func testOnlyLongLineOfASecretIsHidden() {
+    XCTAssertEqual(redact(["p: FakePassw0rd-xyz"], "bob\nFakePassw0rd-xyz"), "p: [sorap:t]")
   }
 
   // MARK: Runner
@@ -153,6 +171,19 @@ final class CommandLineTests: XCTestCase {
     let result = try run("/bin/cat", [])
     XCTAssertEqual(result.code, 0)
     XCTAssertEqual(result.output, "")
+  }
+
+  func testProgramLeftInTheBackgroundDoesNotHoldSorap() throws {
+    let start = Date.now
+    let result = try run("/bin/sh", ["-c", "sleep 20 & echo done; exit 4"])
+    XCTAssertEqual(result.code, 4)
+    XCTAssertEqual(result.output, "done\n")
+    XCTAssertLessThan(Date.now.timeIntervalSince(start), 5)
+  }
+
+  func testLateOutputIsNotCutOff() throws {
+    let result = try run("/bin/sh", ["-c", "echo a; sleep 1; echo b"])
+    XCTAssertEqual(result.output, "a\nb\n")
   }
 
   func testCommandKilledByASignalReportsIt() throws {

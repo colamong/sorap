@@ -75,6 +75,11 @@ final class VaultFileTests: XCTestCase {
     XCTAssertEqual(try entry.value(openedWith: key), value)
   }
 
+  func testPrivateKeyKeepsItsLastLineBreak() throws {
+    let key = "-----BEGIN " + "PRIVATE KEY-----\nFAKE\n-----END PRIVATE KEY-----"
+    XCTAssertEqual(try entry(key).value(openedWith: self.key), key + "\n")
+  }
+
   func testEmptyNameAndValueAreRefused() {
     XCTAssertThrowsError(try entry(name: " ")) { XCTAssertEqual($0 as? VaultError, .emptyName) }
     XCTAssertThrowsError(try entry("\n")) { XCTAssertEqual($0 as? VaultError, .emptyValue) }

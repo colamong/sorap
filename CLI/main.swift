@@ -47,7 +47,7 @@ private func list() {
   formatter.formatOptions = [.withFullDate]
   formatter.timeZone = .current
   for entry in loadVault().entries.sorted(by: { $0.name < $1.name }) {
-    print([entry.name, entry.note, formatter.string(from: entry.createdAt)].joined(separator: "\t"))
+    print([Display.spellOut(entry.name), Display.spellOut(entry.note), formatter.string(from: entry.createdAt)].joined(separator: "\t"))
   }
 }
 
@@ -56,7 +56,7 @@ private func run(_ request: RunRequest) {
   let vault = loadVault()
   let entries = request.names.map { name -> VaultEntry in
     guard let entry = vault.entry(named: name) else {
-      let known = vault.entries.map(\.name).sorted().joined(separator: ", ")
+      let known = vault.entries.map { Display.spellOut($0.name) }.sorted().joined(separator: ", ")
       fail(L("no token named '\(name)'. Saved: \(known)", "'\(name)' 토큰이 없습니다. 저장된 이름: \(known)"),
            ExitCode.unknownToken)
     }
@@ -79,15 +79,16 @@ private func run(_ request: RunRequest) {
     variables.append("\(variable)=\(Display.quote(value))")
   }
 
-  let methods = (request.stdin.map { ["stdin ← \($0)"] } ?? []) + request.env.map { "\($0.variable) ← \($0.name)" }
+  let methods = (request.stdin.map { ["stdin ← \(Display.spellOut($0))"] } ?? [])
+    + request.env.map { "\($0.variable) ← \(Display.spellOut($0.name))" }
   let approval = ApprovalRequest(
-    names: request.names,
+    names: request.names.map(Display.spellOut),
     method: methods.joined(separator: "\n"),
     command: ([executable] + request.command.dropFirst()).map(Display.quote).joined(separator: " "),
     directory: Display.quote(directory),
     variables: variables,
     callers: ProcessChain.names().map(Display.quote),
-    warnsAboutCommand: Display.revealsValues(executable)
+    warnsAboutCommand: Display.revealsValues([executable] + request.command.dropFirst())
   )
 
   NSApplication.shared.setActivationPolicy(.accessory)

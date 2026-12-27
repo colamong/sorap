@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 /// Runs the approved command and passes its output on with token values hidden.
 enum Runner {
@@ -33,31 +34,42 @@ enum Runner {
     defer { signals.forEach { $0.cancel() } }
 
     let group = DispatchGroup()
+    let ended = Flag()
     for (pipe, destination) in streams {
-      let reader = StreamCopy(from: pipe.fileHandleForReading, to: destination, redactor: Redactor(secrets: secrets))
+      let reader = StreamCopy(
+        from: pipe.fileHandleForReading, to: destination, redactor: Redactor(secrets: secrets), commandEnded: ended
+      )
       DispatchQueue.global().async(group: group) { reader.run() }
     }
     if let stdin {
       try? input.fileHandleForWriting.write(contentsOf: Data(stdin.utf8))
       try? input.fileHandleForWriting.close()
     }
-    group.wait()
     process.waitUntilExit()
+    ended.set()
+    group.wait()
 
     // Shells report a command killed by a signal this way.
     return process.terminationReason == .uncaughtSignal ? 128 + process.terminationStatus : process.terminationStatus
   }
 
+  /// Foundation starts the command in its own process group. Signalling the group also reaches what a script started.
   private static func forwardSignals(to process: Process) -> [DispatchSourceSignal] {
-    let child = process.processIdentifier
+    let group = -process.processIdentifier
     return [SIGINT, SIGTERM, SIGHUP].map { number in
       signal(number, SIG_IGN)
       let source = DispatchSource.makeSignalSource(signal: number, queue: .global())
-      source.setEventHandler { kill(child, number) }
+      source.setEventHandler { kill(group, number) }
       source.resume()
       return source
     }
   }
+}
+
+private final class Flag: Sendable {
+  private let value = OSAllocatedUnfairLock(initialState: false)
+  var isSet: Bool { value.withLock { $0 } }
+  func set() { value.withLock { $0 = true } }
 }
 
 /// Used by one background block only, which is what makes the unchecked conformance safe.
@@ -65,15 +77,27 @@ private final class StreamCopy: @unchecked Sendable {
   private let source: FileHandle
   private let destination: FileHandle
   private var redactor: Redactor
+  private let commandEnded: Flag
 
-  init(from source: FileHandle, to destination: FileHandle, redactor: Redactor) {
+  /// A program left in the background can keep the pipe open for hours. Once the command itself has ended,
+  /// a pipe that stays quiet this long is done.
+  private static let quietMilliseconds: Int32 = 300
+
+  init(from source: FileHandle, to destination: FileHandle, redactor: Redactor, commandEnded: Flag) {
     self.source = source
     self.destination = destination
     self.redactor = redactor
+    self.commandEnded = commandEnded
   }
 
   func run() {
     while true {
+      let hadEnded = commandEnded.isSet
+      var descriptor = pollfd(fd: source.fileDescriptor, events: Int16(POLLIN), revents: 0)
+      if poll(&descriptor, 1, Self.quietMilliseconds) == 0 {
+        if hadEnded { break }
+        continue
+      }
       let data = source.availableData
       guard !data.isEmpty else { break }
       try? destination.write(contentsOf: redactor.feed(data))
