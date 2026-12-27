@@ -57,7 +57,8 @@ echo "==> Building Sorap $VERSION (build $BUILD_NUMBER)"
 xcodebuild -project Maccy.xcodeproj -scheme Maccy -configuration Release \
   -derivedDataPath "$OUT_DIR" \
   MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-  CODE_SIGN_IDENTITY="$IDENTITY" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO \
+  CODE_SIGN_IDENTITY="$IDENTITY" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+  ENABLE_HARDENED_RUNTIME=YES CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
   clean build
 
 [ -d "$APP" ] || die "build finished but $APP was not produced"
@@ -102,6 +103,13 @@ echo "Sparkle authority: ${SPARKLE_AUTH:-<none>}"
 FINAL_AUTH="$(authority "$APP")"
 echo "==> Final signer: Authority=${FINAL_AUTH:-<none>}"
 [ "$FINAL_AUTH" = "$IDENTITY" ] || die "app Authority is '${FINAL_AUTH:-<none>}', expected '$IDENTITY'; refusing to release"
+
+# Sorap holds the Accessibility permission, so other programs must not be able to run code inside it.
+# Output goes to variables first: with pipefail, grep -q closing the pipe early can fail codesign.
+ENTITLEMENTS="$(codesign -d --entitlements - --xml "$APP" 2>/dev/null)"
+SIGNATURE="$(codesign -dv "$APP" 2>&1)"
+[[ "$ENTITLEMENTS" != *get-task-allow* ]] || die "the app allows debuggers to attach (get-task-allow); refusing to release"
+[[ "$SIGNATURE" =~ flags=0x[0-9a-f]+\([a-z,-]*runtime ]] || die "the app is not signed with the hardened runtime; refusing to release"
 
 # --- 4. Zip -----------------------------------------------------------------
 
